@@ -18,6 +18,20 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 
 * **How it works:** The first part (`AS build`) uses Maven and Java 17 to build the code into a `.jar` file. The second part (`FROM amazoncorretto...`) starts a small Linux base with only Java to run the app, then copies `app.jar` from the first part. This keeps the final app smaller.
 
+## Build vs Run
+
+**`FROM maven:3.9-eclipse-temurin-17 AS build`** — **Main job: Build the app**
+
+* You take your source code and tools (like Maven) and put them together into a finished file (like a `.jar` file) or a Docker image.
+* Example: `mvn clean package` or `docker build -t tomo-api:1.0 .`
+
+**`FROM amazoncorretto:17.0.21-alpine`** — **Main job: Run the app**
+
+* You take the finished package or Docker image and start it so users or other programs can use it.
+* Example: `java -jar app.jar` or `docker run -p 8080:8080 tomo-api:1.0`
+
+**Easy way to remember:** Build makes the car in the factory; run drives the car on the road.
+
 ## 2. Image
 An **image** is a saved package of your app that cannot be changed. You build it with a name and version tag:
 
